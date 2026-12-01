@@ -84,10 +84,11 @@ def explore_properties(gdf: gpd.GeoDataFrame) -> Dict[str, Any]:
     Returns:
         Dictionary containing spatial properties:
         - 'crs': CRS object or None
-        - 'bounds': [minx, miny, maxx, maxy] or empty list
+        - 'bounds': [minx, miny, maxx, maxy] or [nan, nan, nan, nan] if empty
         - 'geometry_types': List of unique geometry types
         - 'feature_count': Number of features
         - 'columns': List of attribute column names
+        - 'has_valid_geometries': Boolean indicating if all geometries are valid
         
     Example:
         >>> props = explore_properties(gdf)
@@ -95,13 +96,43 @@ def explore_properties(gdf: gpd.GeoDataFrame) -> Dict[str, Any]:
         >>> print(f"Bounds: {props['bounds']}")
         >>> print(f"Geometry types: {props['geometry_types']}")
     """
-    # TODO: Implement this function
-    # Hints:
-    # - Access gdf.crs for coordinate system
-    # - Use gdf.total_bounds for extent
-    # - Check gdf.geometry.geom_type for geometry types
-    # - Count features with len(gdf)
-    raise NotImplementedError("explore_properties not yet implemented")
+    properties = {}
+    
+    # Extract CRS (handle empty GeoDataFrames without geometry column)
+    try:
+        properties['crs'] = gdf.crs
+    except AttributeError:
+        # Empty GeoDataFrame without geometry column has no CRS
+        properties['crs'] = None
+    
+    # Extract bounds (total_bounds returns [minx, miny, maxx, maxy])
+    if len(gdf) > 0:
+        bounds = gdf.total_bounds
+        properties['bounds'] = bounds.tolist()
+    else:
+        properties['bounds'] = [np.nan, np.nan, np.nan, np.nan]
+    
+    # Extract geometry types
+    if len(gdf) > 0:
+        geometry_types = gdf.geometry.geom_type.unique().tolist()
+    else:
+        geometry_types = []
+    properties['geometry_types'] = geometry_types
+    
+    # Feature count
+    properties['feature_count'] = len(gdf)
+    
+    # Column information
+    properties['columns'] = gdf.columns.tolist()
+    
+    # Additional useful properties
+    try:
+        properties['has_valid_geometries'] = gdf.geometry.is_valid.all() if len(gdf) > 0 else True
+    except AttributeError:
+        # No geometry column
+        properties['has_valid_geometries'] = True
+    
+    return properties
 
 
 # Function 3: Transform CRS
