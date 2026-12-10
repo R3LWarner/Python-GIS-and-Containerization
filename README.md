@@ -31,15 +31,13 @@ This project focused on developing Python-based workflows for geospatial data pr
 - Reproducible Development and Testing: Configured and worked within a containerized Python development environment using GitHub Codespaces and Docker. Used Git and GitHub for version control, maintained assignment progress through incremental commits, and ran automated tests using pytest.
 
 ## How to View / Run
-- Fork or clone this repository to your GitHub account.
+- Browse the notebooks/ directory in the repository.
 
-- Open the repository in GitHub.
+- Open the notebooks (.ipynb files) to review the Python code, explanations, data exploration, and analysis workflows.
 
-- Select Code → Codespaces → Create Codespace on main.
+- Navigate to the src/ directory to explore the reusable Python functions developed for the pandas and GeoPandas assignments.
 
-- Allow the development container to initialize and install the required dependencies.
-
-- Navigate to the notebooks/ directory and open the Jupyter notebooks to explore the completed exercises and analysis workflows.
+- Browse the tests/ directory to review the automated tests used to validate the Python implementations.
 
 ## Repository Structure
 
